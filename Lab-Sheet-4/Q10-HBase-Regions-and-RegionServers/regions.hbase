@@ -1,0 +1,11 @@
+# Run in HBase shell
+# Pre-split table into three regions using split keys.
+create 'RegionalData', 'data', SPLITS => ['m', 't']
+put 'RegionalData', 'a001', 'data:value', 'Region-1'
+put 'RegionalData', 'n001', 'data:value', 'Region-2'
+put 'RegionalData', 'z001', 'data:value', 'Region-3'
+scan 'RegionalData'
+# Show region layout / assignments from HBase shell:
+status 'detailed'
+# RegionServer web UI and HMaster UI provide region assignment details.
+# RegionServers host regions and serve reads/writes; HMaster manages assignments.

@@ -1,0 +1,11 @@
+# Run in HBase shell
+# TTL is specified in seconds; this example uses 60 seconds for demonstration.
+create 'UserSessions', {NAME => 'session', TTL => 60}
+put 'UserSessions', 'S001', 'session:user_id', 'U101'
+put 'UserSessions', 'S001', 'session:status', 'ACTIVE'
+put 'UserSessions', 'S002', 'session:user_id', 'U102'
+put 'UserSessions', 'S002', 'session:status', 'ACTIVE'
+scan 'UserSessions'
+# Wait longer than 60 seconds, then scan again.
+# Expired cells are removed during HBase compaction; expiry may not be immediate.
+describe 'UserSessions'

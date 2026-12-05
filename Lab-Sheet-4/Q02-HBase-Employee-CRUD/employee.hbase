@@ -1,0 +1,13 @@
+# Run in HBase shell
+create 'Employee', 'info', 'job'
+put 'Employee', 'E101', 'info:name', 'Riya'
+put 'Employee', 'E101', 'info:city', 'Roorkee'
+put 'Employee', 'E101', 'job:role', 'Developer'
+put 'Employee', 'E102', 'info:name', 'Arjun'
+put 'Employee', 'E102', 'job:role', 'Tester'
+get 'Employee', 'E101'
+scan 'Employee'
+put 'Employee', 'E101', 'job:role', 'Senior Developer'
+get 'Employee', 'E101'
+delete 'Employee', 'E102', 'info:name'
+scan 'Employee'

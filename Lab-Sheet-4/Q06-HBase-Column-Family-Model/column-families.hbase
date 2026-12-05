@@ -1,0 +1,12 @@
+# Run in HBase shell
+create 'Products', 'details', 'price', 'stock'
+put 'Products', 'P101', 'details:name', 'Laptop'
+put 'Products', 'P101', 'details:brand', 'Dell'
+put 'Products', 'P101', 'price:amount', '55000'
+put 'Products', 'P101', 'price:currency', 'INR'
+put 'Products', 'P101', 'stock:available', '12'
+put 'Products', 'P101', 'stock:warehouse', 'Delhi'
+describe 'Products'
+get 'Products', 'P101'
+scan 'Products'
+# details, price and stock are column families; name, brand, amount, etc. are qualifiers.

@@ -1,0 +1,32 @@
+# Q6: HBase student table with personal and academic column families.
+create 'Students', 'personal', 'academic'
+
+put 'Students', '101', 'personal:name', 'Aarav'
+put 'Students', '101', 'personal:city', 'Roorkee'
+put 'Students', '101', 'academic:course', 'BCA'
+put 'Students', '101', 'academic:marks', '85'
+
+put 'Students', '102', 'personal:name', 'Diya'
+put 'Students', '102', 'personal:city', 'Dehradun'
+put 'Students', '102', 'academic:course', 'BCA'
+put 'Students', '102', 'academic:marks', '91'
+
+put 'Students', '103', 'personal:name', 'Kabir'
+put 'Students', '103', 'personal:city', 'Haridwar'
+put 'Students', '103', 'academic:course', 'BBA'
+put 'Students', '103', 'academic:marks', '78'
+
+put 'Students', '104', 'personal:name', 'Meera'
+put 'Students', '104', 'personal:city', 'Roorkee'
+put 'Students', '104', 'academic:course', 'BCA'
+put 'Students', '104', 'academic:marks', '88'
+
+put 'Students', '105', 'personal:name', 'Rohan'
+put 'Students', '105', 'personal:city', 'Delhi'
+put 'Students', '105', 'academic:course', 'BCom'
+put 'Students', '105', 'academic:marks', '81'
+
+get 'Students', '101'
+put 'Students', '101', 'academic:marks', '90'
+scan 'Students'
+delete 'Students', '105', 'personal:city'

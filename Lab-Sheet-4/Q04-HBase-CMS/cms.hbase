@@ -1,0 +1,19 @@
+# Run in HBase shell
+create 'CMS', 'content', 'author', 'metadata'
+put 'CMS', 'C101', 'content:title', 'NoSQL Basics'
+put 'CMS', 'C101', 'content:body', 'Introduction to NoSQL databases'
+put 'CMS', 'C101', 'author:name', 'Prachi'
+put 'CMS', 'C101', 'metadata:status', 'DRAFT'
+put 'CMS', 'C102', 'content:title', 'HBase Guide'
+put 'CMS', 'C102', 'content:body', 'HBase stores data in column families'
+put 'CMS', 'C102', 'author:name', 'Aarav'
+put 'CMS', 'C102', 'metadata:status', 'PUBLISHED'
+# Update
+put 'CMS', 'C101', 'metadata:status', 'PUBLISHED'
+# Retrieve
+get 'CMS', 'C101'
+scan 'CMS'
+# Delete a content cell / complete row
+delete 'CMS', 'C102', 'content:body'
+# deleteall 'CMS', 'C102'
+scan 'CMS'

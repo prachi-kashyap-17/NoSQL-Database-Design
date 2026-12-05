@@ -1,0 +1,27 @@
+# Selected application: Event Logging using HBase
+# Run in HBase shell
+create 'AppEvents', 'event', 'actor'
+put 'AppEvents', 'EV001', 'event:type', 'LOGIN'
+put 'AppEvents', 'EV001', 'event:time', '2026-12-01T10:00:00'
+put 'AppEvents', 'EV001', 'event:status', 'SUCCESS'
+put 'AppEvents', 'EV001', 'actor:user_id', 'U101'
+put 'AppEvents', 'EV002', 'event:type', 'UPLOAD'
+put 'AppEvents', 'EV002', 'event:time', '2026-12-01T10:15:00'
+put 'AppEvents', 'EV002', 'event:status', 'SUCCESS'
+put 'AppEvents', 'EV002', 'actor:user_id', 'U102'
+
+# Read
+get 'AppEvents', 'EV001'
+scan 'AppEvents'
+
+# Update
+put 'AppEvents', 'EV002', 'event:status', 'REVIEWED'
+get 'AppEvents', 'EV002'
+
+# Delete one cell and then one full row
+delete 'AppEvents', 'EV001', 'event:status'
+# deleteall 'AppEvents', 'EV001'
+
+# HBase uses row keys and column families; it scales by splitting regions.
+# It provides row-level atomic operations, not general multi-row ACID transactions.
+# Availability depends on replication and cluster configuration.

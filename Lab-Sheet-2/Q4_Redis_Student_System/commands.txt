@@ -1,0 +1,21 @@
+# Q4: Student information system using Redis.
+# Open terminal and run: redis-cli
+# Then execute these commands:
+
+SET student:101 "Aarav"
+SET student:102 "Diya"
+SET student:103 "Kabir"
+SET student:104 "Meera"
+SET student:105 "Rohan"
+
+# Retrieve a student by key
+GET student:103
+
+# Update a student's value
+SET student:103 "Kabir Sharma"
+
+# Delete a student
+DEL student:105
+
+# Display all student keys
+KEYS student:*

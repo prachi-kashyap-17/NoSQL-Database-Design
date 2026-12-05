@@ -1,0 +1,11 @@
+# Run in HBase shell
+create 'WebsiteCounter', 'views'
+# Atomic increment operations
+incr 'WebsiteCounter', 'home', 'views:count', 1
+incr 'WebsiteCounter', 'home', 'views:count', 1
+incr 'WebsiteCounter', 'about', 'views:count', 1
+incr 'WebsiteCounter', 'products', 'views:count', 1
+get_counter 'WebsiteCounter', 'home', 'views:count'
+get_counter 'WebsiteCounter', 'about', 'views:count'
+get_counter 'WebsiteCounter', 'products', 'views:count'
+scan 'WebsiteCounter'

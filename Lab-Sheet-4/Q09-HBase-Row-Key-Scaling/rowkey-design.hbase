@@ -1,0 +1,10 @@
+# Run in HBase shell
+create 'OrdersByUser', 'order'
+# Example composite row keys: userId#reverseTimestamp#orderId
+put 'OrdersByUser', 'U101#9999999999#O001', 'order:amount', '1200'
+put 'OrdersByUser', 'U102#9999999998#O002', 'order:amount', '2500'
+put 'OrdersByUser', 'U103#9999999997#O003', 'order:amount', '800'
+put 'OrdersByUser', 'U104#9999999996#O004', 'order:amount', '1800'
+scan 'OrdersByUser'
+# For high-volume systems, avoid monotonically increasing keys.
+# Add a hash/salt prefix to spread writes, e.g. 03#U101#...
